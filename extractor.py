@@ -45,7 +45,12 @@ def extract_order(message: str) -> RepairOrder:
     response = requests.post(API_URL, json=payload, timeout=60)
     response.raise_for_status()
     raw_output = response.json()["response"]
-    return RepairOrder.model_validate_json(raw_output) 
+    return RepairOrder.model_validate_json(raw_output)
+    if record.contact is not None:
+        if not record.contact.strip() or record.contact not in message:
+            record.contact = None
+
+    return RepairOrder.model_validate(record.model_dump()) 
 if __name__ == "__main__":
      message = input("Enter customer message: ")
      record = extract_order(message)
