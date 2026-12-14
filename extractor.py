@@ -24,9 +24,9 @@ def extract_order(message: str) -> RepairOrder:
         "format": "RepairOrder.model_json_schema()",
     }
     response = requests.post(API_URL, json=payload, timeout=60)
-    response.raise_for_status()["response"]
-    result = response.json()
-    return RepairOrder.model_validate_json(raw_output)
+    response.raise_for_status()
+    raw_output = response.json()["response"]
+    return RepairOrder.model_validate_json(raw_output) 
 if __name__ == "__main__":
      message = input("Enter customer message: ")
      record = extract_order(message)
