@@ -21,7 +21,7 @@ def extract_order(message: str) -> RepairOrder:
         "model": MODEL,
         "prompt": prompt,
         "stream": False,
-        "format": "RepairOrder.model_json_schema()",
+        "format": RepairOrder.model_json_schema()
     }
     response = requests.post(API_URL, json=payload, timeout=60)
     response.raise_for_status()

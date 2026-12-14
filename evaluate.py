@@ -35,7 +35,7 @@ def normalize(value):
 for item in messages:
     message = item["message"]
     expected = item["expected"]
-    print(f"Evaluating message: {item['id']}/{total}")
+    print(f"Evaluating message: {item['id']}/{total}...")
     error = None
 
     try:
@@ -48,9 +48,15 @@ for item in messages:
                 wrong_fields.append(field)
             else:
                 correct_count[field] += 1
+
+    except ValidationError as e:
+          rejected_count += 1
+          predicted = None
+          wrong_fields = fields.copy()
+          error = str(e)
     except requests.exceptions.RequestException as e:
-           print(f"Ollama API error: {e}")
-           raise
+          print(f"Ollama API error: {e}")
+          raise
     results.append({
         "id": item["id"],
         "message": message,
@@ -59,6 +65,7 @@ for item in messages:
         "wrong_fields": wrong_fields,
         "error": error
     })
+    
 for field in fields:
     correct = correct_count[field]
     accuracy = correct / total * 100

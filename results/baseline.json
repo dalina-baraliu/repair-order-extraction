@@ -1,0 +1,690 @@
+[
+    {
+        "id": 1,
+        "message": "I can bring my tablet on Monday. Actually Tuesday would be better. The charging port isn't working.",
+        "expected": {
+            "device": "tablet",
+            "fault": "charging port isn't working",
+            "preferred_date": "Tuesday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "tablet",
+            "fault": "charging port isn't working",
+            "preferred_date": "Tuesday",
+            "contact": "bring the tablet",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 2,
+        "message": "Hi! My phone fell and the screen is cracked. Can I bring it on Monday?. Contact me on my email: john@example.com",
+        "expected": {
+            "device": "phone",
+            "fault": "screen is cracked",
+            "preferred_date": "Monday",
+            "contact": "john@example.com",
+            "is_order": true
+        },
+        "actual": {
+            "device": "phone",
+            "fault": "cracked screen",
+            "preferred_date": "Monday",
+            "contact": "john@example.com",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 3,
+        "message": "What are your opening hours?",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [],
+        "error": null
+    },
+    {
+        "id": 4,
+        "message": "Hello! My laptop is not turning on. Can I bring it in for repair? My preferred date is Wednesday. You can reach me at my phone number: 044-456-789.",
+        "expected": {
+            "device": "laptop",
+            "fault": "not turning on",
+            "preferred_date": "Wednesday",
+            "contact": "044-456-789",
+            "is_order": true
+        },
+        "actual": {
+            "device": null,
+            "fault": "laptop is not turning on",
+            "preferred_date": "Wednesday",
+            "contact": "044-456-789",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "device",
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 5,
+        "message": "Hello, I have a smartwatch that won't sync with my phone. Is it possible to bring it in on Thursday?",
+        "expected": {
+            "device": "smartwatch",
+            "fault": "won't sync with my phone",
+            "preferred_date": "Thursday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "smartwatch",
+            "fault": "doesn't sync with phone",
+            "preferred_date": "Thursday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 6,
+        "message": "Hi, my desktop computer is making a loud noise when I turn it on. Can I bring it in for repair? My preferred date is Friday.",
+        "expected": {
+            "device": "desktop computer",
+            "fault": "making a loud noise when I turn it on",
+            "preferred_date": "Friday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "desktop computer",
+            "fault": "loud noise",
+            "preferred_date": "Friday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 7,
+        "message": "Do you work on tablets? My tablet's screen is flickering. I can bring it in on Thursday.",
+        "expected": {
+            "device": "tablet",
+            "fault": "screen is flickering",
+            "preferred_date": "Thursday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "tablet",
+            "fault": "screen flickering",
+            "preferred_date": "Thursday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 8,
+        "message": "My iPhone 16 pro max isn't working. Can I bring it in for repair?",
+        "expected": {
+            "device": "iPhone 16 pro max",
+            "fault": "isn't working",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "iPhone 16 Pro Max",
+            "fault": "doesn't work",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 9,
+        "message": "What time do you guys close on weekends?",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [],
+        "error": null
+    },
+    {
+        "id": 10,
+        "message": "hey, dropped my tablet yesterday and now the screen is all black. My preferred date is Friday but I can bring it in anytime. You can reach me at my email: emma@example.com",
+        "expected": {
+            "device": "tablet",
+            "fault": "screen is all black",
+            "preferred_date": "Friday",
+            "contact": "emma@example.com",
+            "is_order": true
+        },
+        "actual": {
+            "device": "tablet",
+            "fault": "black screen",
+            "preferred_date": "Friday",
+            "contact": "emma@example.com",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 11,
+        "message": "Hi, my HP laptop is overheating and shutting down. You can contact me at my phone number: 044-123-456 and tell me when I can bring it.",
+        "expected": {
+            "device": "HP laptop",
+            "fault": "overheating and shutting down",
+            "preferred_date": null,
+            "contact": "044-123-456",
+            "is_order": true
+        },
+        "actual": {
+            "device": "HP laptop",
+            "fault": "overheating and shutting down",
+            "preferred_date": null,
+            "contact": "044-123-456",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 12,
+        "message": "hey my samsung a52 wont charge unless i hold the cable at an angle, can i bring it in tmrw?",
+        "expected": {
+            "device": "samsung a52",
+            "fault": "wont charge unless i hold the cable at an angle",
+            "preferred_date": "tomorrow",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "Samsung A52",
+            "fault": "won't charge unless held at an angle",
+            "preferred_date": "tmrw",
+            "contact": "null",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "preferred_date",
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 13,
+        "message": "my laptop is shutting down without being plugged in, are you free the day after tommorow? My contact number is 045-786-543",
+        "expected": {
+            "device": "laptop",
+            "fault": "shutting down without being plugged in",
+            "preferred_date": "the day after tomorrow",
+            "contact": "045-786-543",
+            "is_order": true
+        },
+        "actual": {
+            "device": null,
+            "fault": "laptop shuts down without being plugged in",
+            "preferred_date": "tommorow",
+            "contact": "045-786-543",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "device",
+            "fault",
+            "preferred_date",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 14,
+        "message": "my ps4 keeps frezzing whenever i open a game. im free thursday after 3 if thats ok.",
+        "expected": {
+            "device": "ps4",
+            "fault": "keeps freezing whenever i open a game",
+            "preferred_date": "thursday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "PS4",
+            "fault": "Freezing",
+            "preferred_date": "Thursday after 3",
+            "contact": "free",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "preferred_date",
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 15,
+        "message": "Hi, my Dell laptop has been making a weird noise lately. I think it might be the fan but I'm not really sure. Could I bring it in sometime next week?",
+        "expected": {
+            "device": "Dell laptop",
+            "fault": "making a weird noise",
+            "preferred_date": "next week",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "Dell laptop",
+            "fault": "making a weird noise",
+            "preferred_date": null,
+            "contact": "customer",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "preferred_date",
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 16,
+        "message": "Hi, I was wondering if you guys can fix a broken screen on a tablet?",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": null,
+            "fault": "broken screen",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault"
+        ],
+        "error": null
+    },
+    {
+        "id": 17,
+        "message": "Hello, my iPhone 12 has a cracked screen. Can I bring it in for repair? My preferred date is next Monday.",
+        "expected": {
+            "device": "iPhone 12",
+            "fault": "cracked screen",
+            "preferred_date": "next Monday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "iPhone 12",
+            "fault": "cracked screen",
+            "preferred_date": "next Monday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 18,
+        "message": "hi, spilled coffe on my laptop this morning and now the keyboard isnt working properly. u guys fix that?",
+        "expected": {
+            "device": "laptop",
+            "fault": "keyboard isnt working properly",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "laptop",
+            "fault": "keyboard",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 19,
+        "message": "Hey, my laptop keeps shutting down randomly. Can I bring it in for repair? My preferred date is Friday.",
+        "expected": {
+            "device": "laptop",
+            "fault": "keeps shutting down randomly",
+            "preferred_date": "Friday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "laptop",
+            "fault": "random shutdown",
+            "preferred_date": "Friday",
+            "contact": "null",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 20,
+        "message": "Hello! My phone is not turning on at all. I can bring it on thursday if that's okay.",
+        "expected": {
+            "device": "phone",
+            "fault": "not turning on at all",
+            "preferred_date": "thursday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "phone",
+            "fault": "not turning on",
+            "preferred_date": "thursday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 21,
+        "message": "Any updates on my repair order? I dropped off my tablet last week and haven't heard back yet.",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": "tablet",
+            "fault": "n/a",
+            "preferred_date": "n/a",
+            "contact": "n/a",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "device",
+            "fault",
+            "preferred_date",
+            "contact"
+        ],
+        "error": null
+    },
+    {
+        "id": 22,
+        "message": "I can't connect to Wi-Fi anymore. I can bring it in next Monday if you're available.",
+        "expected": {
+            "device": null,
+            "fault": "can't connect to Wi-Fi",
+            "preferred_date": "next Monday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": null,
+            "fault": "can't connect to Wi-Fi",
+            "preferred_date": "next Monday",
+            "contact": "I can bring it in",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "contact",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 23,
+        "message": "Hey, do you work on PS5 consoles?",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": "PS5",
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "device"
+        ],
+        "error": null
+    },
+    {
+        "id": 24,
+        "message": "My iPhone 13 keeps restarting randomly, even when the battery is almost full. Not sure if it's a software issue or something else. Can you take a look?",
+        "expected": {
+            "device": "iPhone 13",
+            "fault": "keeps restarting randomly",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "iPhone 13",
+            "fault": "restarting randomly",
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 25,
+        "message": "heyy i got an ipad air with a broken screen, still works tho. can drop it off on friday.",
+        "expected": {
+            "device": "iPad Air",
+            "fault": "broken screen",
+            "preferred_date": "friday",
+            "contact": null,
+            "is_order": true
+        },
+        "actual": {
+            "device": "iPad Air",
+            "fault": "broken screen",
+            "preferred_date": "Friday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 26,
+        "message": "Hi, I said I'd bring my Acer laptop in on Monday but something came up at work. Wednesday would be better. It keeps shutting down randomly. My email is alex@example.com",
+        "expected": {
+            "device": "Acer laptop",
+            "fault": "keeps shutting down randomly",
+            "preferred_date": "Wednesday",
+            "contact": "alex@example.com",
+            "is_order": true
+        },
+        "actual": {
+            "device": "Acer laptop",
+            "fault": "random shutdowns",
+            "preferred_date": "Wednesday",
+            "contact": "alex@example.com",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 27,
+        "message": "Hey, something urgent came up and I need to reschedule my repair appointment for my PS5. Can we move it to next Monday?",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": null,
+            "fault": null,
+            "preferred_date": "next Monday",
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [
+            "preferred_date"
+        ],
+        "error": null
+    },
+    {
+        "id": 28,
+        "message": "Hi, I need to cancel my repair order for my PC. I won't be able to bring it in anymore. Thanks for your help",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": "PC",
+            "fault": "null",
+            "preferred_date": "null",
+            "contact": "null",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "device",
+            "fault",
+            "preferred_date",
+            "contact"
+        ],
+        "error": null
+    },
+    {
+        "id": 29,
+        "message": "Hello, I'm having trouble with my Desktop computer. Can I bring it on Friday? My contact number is 044-654-321.",
+        "expected": {
+            "device": "Desktop computer",
+            "fault": null,
+            "preferred_date": "friday",
+            "contact": "044-654-321",
+            "is_order": true
+        },
+        "actual": {
+            "device": "Desktop computer",
+            "fault": "trouble",
+            "preferred_date": "Friday",
+            "contact": "044-654-321",
+            "is_order": false
+        },
+        "wrong_fields": [
+            "fault",
+            "is_order"
+        ],
+        "error": null
+    },
+    {
+        "id": 30,
+        "message": "Hey, just wanted to thank you for the quick repair on my tablet. It's working perfectly now! I really appreciate your help",
+        "expected": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "actual": {
+            "device": null,
+            "fault": null,
+            "preferred_date": null,
+            "contact": null,
+            "is_order": false
+        },
+        "wrong_fields": [],
+        "error": null
+    }
+]
