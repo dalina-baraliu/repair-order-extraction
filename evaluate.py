@@ -75,7 +75,7 @@ print(f"\nTotal messages: {total}")
 print(f"Valid records: {total - rejected_count}")
 print(f"Rejected records: {rejected_count}")
 
-with open ("results/baseline.json", "w") as f:
+with open ("results/improved.json", "w") as f:
     json.dump(results, f, indent=4)
 
-print("\nEvaluation results saved to results/baseline.json")
+print("\nEvaluation results saved to results/improved.json")
